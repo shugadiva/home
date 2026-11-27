@@ -33,21 +33,22 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .gate button{font:700 16px/24px Manrope;background:var(--text);color:var(--bg);border-radius:12px;padding:12px 16px}
 .msg{min-height:20px;color:var(--text-2);font-size:14px;line-height:20px}
 
-/* раскладка как в Notion: боковая панель со страницами и содержимое справа */
-.app{display:flex;min-height:100vh}
-.side{width:var(--side-w);flex:none;background:var(--side);border-right:1px solid var(--b-subtle);position:sticky;top:0;height:100vh;
-  display:flex;flex-direction:column;gap:4px;padding:12px 8px;overflow-y:auto}
-.ws{display:flex;align-items:center;gap:12px;padding:8px 12px 16px;font:700 16px/24px Manrope}
+/* верхняя строка вместо боковой панели: имя, страницы, ссылки */
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:8px;padding:12px 24px;background:rgb(0 3 9 / .8);backdrop-filter:blur(12px);border-bottom:1px solid var(--b-subtle)}
+.ws{display:flex;align-items:center;gap:12px;padding:4px 12px 4px 4px;font:700 16px/24px Manrope;text-decoration:none;flex:none}
 .ava{width:28px;height:28px;border-radius:8px;background:var(--blue);display:grid;place-items:center;font:700 14px/16px Manrope}
-.group{font:600 12px/16px Manrope;color:var(--text-2);padding:16px 12px 4px;letter-spacing:0}
-.nav{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:8px;color:var(--aux);font:600 14px/20px Manrope;letter-spacing:-.01em;text-decoration:none;width:100%;text-align:left}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.tabs::-webkit-scrollbar{display:none}
+.nav{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:var(--r-pill);color:var(--aux);font:600 14px/20px Manrope;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;flex:none}
 .nav:hover{background:var(--hover);color:var(--text)}
 .nav[aria-current=page]{background:var(--overlay);color:var(--text);box-shadow:inset 0 0 0 1px var(--b-subtle)}
-.nav .ext{margin-left:auto;width:14px;height:14px;opacity:.6}
-.side .spacer{flex:1}
-.main{flex:1;min-width:0;position:relative}
+.nav svg.i{width:18px;height:18px}
+.right{margin-left:auto;display:flex;gap:4px;flex:none}
+.icon-btn{width:36px;height:36px;border-radius:var(--r-pill);display:grid;place-items:center;color:var(--aux);text-decoration:none}
+.icon-btn:hover{background:var(--hover);color:var(--text)}
+.main{position:relative}
 .main::before{content:"";position:absolute;inset:0 0 auto;height:420px;pointer-events:none;background:radial-gradient(60% 100% at 50% -40%,rgb(19 97 199 / .3),transparent 70%)}
-.page{position:relative;max-width:1040px;margin:0 auto;padding:80px 64px 96px}
+.page{position:relative;max-width:1040px;margin:0 auto;padding:64px 64px 96px}
 .ph{display:flex;flex-direction:column;gap:12px;margin-bottom:40px}
 .ph .big{width:48px;height:48px;border-radius:12px;background:var(--overlay);border:1px solid var(--b-subtle);display:grid;place-items:center;color:var(--accent)}
 .ph .big svg.i{width:24px;height:24px}
@@ -64,7 +65,7 @@ h2{font:700 24px/32px Manrope;letter-spacing:-.02em;margin:48px 0 16px}
 .tile span{color:var(--aux);font:500 16px/24px Manrope}
 
 /* страница-рамка: трекер и оплаты */
-.framewrap{position:relative;height:100vh;display:flex;flex-direction:column}
+.framewrap{position:relative;height:calc(100vh - 61px);display:flex;flex-direction:column}
 .framebar{display:flex;align-items:center;gap:12px;padding:12px 24px;border-bottom:1px solid var(--b-subtle);font:600 14px/20px Manrope;color:var(--aux)}
 .framebar a{margin-left:auto;color:var(--aux);text-decoration:none;display:flex;gap:8px;align-items:center}
 .framebar a:hover{color:var(--text)}
@@ -93,15 +94,13 @@ iframe{flex:1;width:100%;border:0;background:var(--bg)}
 .rej ol{margin-top:16px;padding-left:24px;font:500 16px/24px Manrope}
 .rej a{color:var(--aux)}
 
-/* мобилка: панель уезжает, открывается кнопкой */
-.mtop{display:none}
 @media (max-width:860px){
-  .side{position:fixed;left:0;top:0;z-index:20;transform:translateX(-100%);transition:transform .2s ease;box-shadow:0 0 0 100vmax rgb(0 3 9 / 0)}
-  .app.open .side{transform:none;box-shadow:0 0 0 100vmax rgb(0 3 9 / .6)}
-  .mtop{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--b-subtle);position:sticky;top:0;z-index:10;background:var(--bg);font:700 16px/24px Manrope}
+  .top{padding:8px 16px;gap:4px}
+  .ws span:last-child{display:none}
+  .ws{padding:4px}
   .page{padding:32px 16px 64px}
   h1{font-size:36px;line-height:44px;letter-spacing:-.03em}
-  .framewrap{height:calc(100vh - 49px)}
+  .framewrap{height:calc(100vh - 53px)}
   .framebar{padding:8px 16px}
 }
 </style>
@@ -159,19 +158,15 @@ async function unlock(){
 }
 
 function shell(){
-  $("#root").innerHTML=`<div class="app" id="app">
-    <nav class="side" aria-label="Страницы">
-      <div class="ws"><span class="ava">${esc(D.title[0])}</span>${esc(D.title)}</div>
-      ${D.pages.map(p=>`<a class="nav" href="#${p.id}" data-id="${p.id}">${ic(p.icon)}${esc(p.title)}</a>`).join("")}
-      <p class="group">Ссылки</p>
-      ${D.links.map(l=>`<a class="nav" href="${esc(l.url)}" target="_blank" rel="noopener">${ic(l.icon)}${esc(l.title)}${ic("ext","i ext")}</a>`).join("")}
-      <div class="spacer"></div>
-      <button class="nav" id="logout" type="button">${ic("out")}Выйти на этом устройстве</button>
-    </nav>
-    <div class="main"><div class="mtop"><button type="button" id="burger" aria-label="Меню">${ic("menu")}</button><span id="mtitle"></span></div><div id="view"></div></div>
-  </div>`;
-  $("#burger").onclick=()=>$("#app").classList.toggle("open");
-  $("#app").addEventListener("click",e=>{if(e.target.closest(".nav")||e.target===$("#app"))$("#app").classList.remove("open")});
+  $("#root").innerHTML=`<header class="top">
+      <a class="ws" href="#home"><span class="ava">${esc(D.title[0])}</span><span>${esc(D.title)}</span></a>
+      <nav class="tabs" aria-label="Страницы">${D.pages.filter(p=>p.kind!=="home").map(p=>`<a class="nav" href="#${p.id}" data-id="${p.id}">${ic(p.icon)}${esc(p.title)}</a>`).join("")}</nav>
+      <div class="right">
+        ${D.links.map(l=>`<a class="icon-btn" href="${esc(l.url)}" target="_blank" rel="noopener" title="${esc(l.title)}" aria-label="${esc(l.title)}">${ic(l.icon)}</a>`).join("")}
+        <button class="icon-btn" id="logout" type="button" title="Выйти на этом устройстве" aria-label="Выйти на этом устройстве">${ic("out")}</button>
+      </div>
+    </header>
+    <main class="main" id="view"></main>`;
   $("#logout").onclick=()=>{try{localStorage.removeItem(KEY_LS)}catch{};location.reload()};
   addEventListener("hashchange",route);
   route();
@@ -183,8 +178,8 @@ function header(p,lead){
 function route(){
   const id=location.hash.slice(1)||"home";
   const p=D.pages.find(x=>x.id===id)||D.pages[0];
-  document.querySelectorAll(".side .nav[data-id]").forEach(a=>a.dataset.id===p.id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
-  $("#mtitle").textContent=p.title; document.title=p.id==="home"?D.title:p.title+" · "+D.title;
+  document.querySelectorAll(".tabs .nav[data-id]").forEach(a=>a.dataset.id===p.id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  document.title=p.id==="home"?D.title:p.title+" · "+D.title;
   const v=$("#view");
   if(p.kind==="home"){
     v.innerHTML=`<div class="page">${header(p,"Всё рабочее в одном месте")}
@@ -197,7 +192,7 @@ function route(){
   }else if(p.kind==="catalog"){
     catalog(v,p);
   }
-  v.parentElement.scrollTop=0; scrollTo(0,0);
+  scrollTo(0,0);
 }
 
 const st={q:"",cat:"all",noreact:false};
