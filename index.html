@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Диана</title>
+<link rel="icon" type="image/png" href="../tracker/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#000309; --side:#020814; --card:rgb(5 9 16 / .5); --overlay:rgb(0 77 255 / .05); --hover:rgb(245 248 255 / .05);
+  --text:#F5F8FF; --text-2:#7A7D84; --accent:#B8D7FF; --aux:#9AA3B2;
+  --b-subtle:rgb(245 248 255 / .08); --b-default:rgb(245 248 255 / .2);
+  --blue:#144DC7; --focus:#5A94F5; --glow:#1361C7;
+  --side-w:260px; --r-card:32px; --r-pill:100px;
+}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--text);font:500 17px/26px Manrope,system-ui,sans-serif;letter-spacing:-.016em;min-height:100vh}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* вход */
+.gate{max-width:360px;margin:20vh auto 0;padding:0 16px;display:flex;flex-direction:column;gap:12px}
+.gate h1{font:700 48px/60px Manrope;letter-spacing:-.035em;margin-bottom:8px}
+.gate input{font:600 16px/24px Manrope;color:var(--text);background:var(--overlay);border:1px solid var(--b-default);border-radius:12px;padding:12px 16px;outline:none}
+.gate input:focus{border-color:var(--focus)}
+.gate button{font:700 16px/24px Manrope;background:var(--text);color:var(--bg);border-radius:12px;padding:12px 16px}
+.msg{min-height:20px;color:var(--text-2);font-size:14px;line-height:20px}
+
+/* раскладка как в Notion: боковая панель со страницами и содержимое справа */
+.app{display:flex;min-height:100vh}
+.side{width:var(--side-w);flex:none;background:var(--side);border-right:1px solid var(--b-subtle);position:sticky;top:0;height:100vh;
+  display:flex;flex-direction:column;gap:4px;padding:12px 8px;overflow-y:auto}
+.ws{display:flex;align-items:center;gap:12px;padding:8px 12px 16px;font:700 16px/24px Manrope}
+.ava{width:28px;height:28px;border-radius:8px;background:var(--blue);display:grid;place-items:center;font:700 14px/16px Manrope}
+.group{font:600 12px/16px Manrope;color:var(--text-2);padding:16px 12px 4px;letter-spacing:0}
+.nav{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:8px;color:var(--aux);font:600 14px/20px Manrope;letter-spacing:-.01em;text-decoration:none;width:100%;text-align:left}
+.nav:hover{background:var(--hover);color:var(--text)}
+.nav[aria-current=page]{background:var(--overlay);color:var(--text);box-shadow:inset 0 0 0 1px var(--b-subtle)}
+.nav .ext{margin-left:auto;width:14px;height:14px;opacity:.6}
+.side .spacer{flex:1}
+.main{flex:1;min-width:0;position:relative}
+.main::before{content:"";position:absolute;inset:0 0 auto;height:420px;pointer-events:none;background:radial-gradient(60% 100% at 50% -40%,rgb(19 97 199 / .3),transparent 70%)}
+.page{position:relative;max-width:1040px;margin:0 auto;padding:80px 64px 96px}
+.ph{display:flex;flex-direction:column;gap:12px;margin-bottom:40px}
+.ph .big{width:48px;height:48px;border-radius:12px;background:var(--overlay);border:1px solid var(--b-subtle);display:grid;place-items:center;color:var(--accent)}
+.ph .big svg.i{width:24px;height:24px}
+h1{font:700 48px/60px Manrope;letter-spacing:-.035em}
+.lead{color:var(--aux);max-width:640px}
+h2{font:700 24px/32px Manrope;letter-spacing:-.02em;margin:48px 0 16px}
+
+/* главная */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.tile{background:var(--card);border:1px solid var(--b-subtle);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:12px;text-decoration:none;text-align:left}
+.tile:hover{border-color:var(--b-default)}
+.tile .ic{color:var(--accent)}
+.tile b{font:700 20px/28px Manrope;letter-spacing:-.018em}
+.tile span{color:var(--aux);font:500 16px/24px Manrope}
+
+/* страница-рамка: трекер и оплаты */
+.framewrap{position:relative;height:100vh;display:flex;flex-direction:column}
+.framebar{display:flex;align-items:center;gap:12px;padding:12px 24px;border-bottom:1px solid var(--b-subtle);font:600 14px/20px Manrope;color:var(--aux)}
+.framebar a{margin-left:auto;color:var(--aux);text-decoration:none;display:flex;gap:8px;align-items:center}
+.framebar a:hover{color:var(--text)}
+iframe{flex:1;width:100%;border:0;background:var(--bg)}
+
+/* каталог */
+.search{width:100%;background:var(--card);border:1px solid var(--b-default);border-radius:var(--r-pill);color:var(--text);font:600 16px/24px Manrope;padding:12px 20px;outline:none}
+.search:focus{border-color:var(--focus)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{background:var(--overlay);border:1px solid var(--b-subtle);border-radius:var(--r-pill);color:var(--aux);font:600 14px/16px Manrope;letter-spacing:-.01em;padding:8px 16px}
+.chip:hover{border-color:var(--b-default);color:var(--text)}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--text)}
+.count{color:var(--text-2);font:600 14px/20px Manrope;margin-top:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--b-subtle);border-radius:var(--r-card);padding:24px;display:flex;flex-direction:column;gap:12px}
+.card:hover{border-color:var(--b-default)}
+.name{font:700 20px/28px Manrope;letter-spacing:-.018em;text-decoration:none}
+.name:hover{color:var(--accent)}
+.desc{color:var(--aux);font:500 16px/24px Manrope}
+.note{color:var(--accent);font:600 14px/20px Manrope}
+.meta{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--text-2);font:600 14px/20px Manrope;padding-top:8px}
+.meta a{color:var(--aux);text-decoration:none}
+.meta a:hover{color:var(--text)}
+.rej{margin-top:64px;color:var(--text-2)}
+.rej summary{cursor:pointer;font:700 20px/28px Manrope;color:var(--aux)}
+.rej ol{margin-top:16px;padding-left:24px;font:500 16px/24px Manrope}
+.rej a{color:var(--aux)}
+
+/* мобилка: панель уезжает, открывается кнопкой */
+.mtop{display:none}
+@media (max-width:860px){
+  .side{position:fixed;left:0;top:0;z-index:20;transform:translateX(-100%);transition:transform .2s ease;box-shadow:0 0 0 100vmax rgb(0 3 9 / 0)}
+  .app.open .side{transform:none;box-shadow:0 0 0 100vmax rgb(0 3 9 / .6)}
+  .mtop{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--b-subtle);position:sticky;top:0;z-index:10;background:var(--bg);font:700 16px/24px Manrope}
+  .page{padding:32px 16px 64px}
+  h1{font-size:36px;line-height:44px;letter-spacing:-.03em}
+  .framewrap{height:calc(100vh - 49px)}
+  .framebar{padding:8px 16px}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nb=s=>String(s??"").replace(/(^|[\s (])([А-Яа-яЁёA-Za-z+]{1,3}) /g,"$1$2 ").replace(/(^|[\s (])([А-Яа-яЁёA-Za-z+]{1,3}) /g,"$1$2 ");
+const k=n=>!n?"":n>=1000?(n/1000).toFixed(1).replace(".0","")+"k":n;
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+
+const ICONS={
+  home:'<path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>',
+  board:'<rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M9.5 4v16M15 4v16"/>',
+  wallet:'<rect x="3.5" y="6" width="17" height="13" rx="3"/><path d="M3.5 10h17M16 14.5h1.5"/><path d="M7 6V4.5h10V6"/>',
+  grid:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+  globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/>',
+  code:'<path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13"/>',
+  ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+  out:'<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 8l-4 4 4 4M6 12h10"/>'
+};
+const ic=(n,cls="i")=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||""}</svg>`;
+
+/* Ключ общий с трекером: та же соль (../tracker/enc/meta.json) и та же запись "tracker-key" в localStorage */
+const KEY_LS="tracker-key";
+let META, D;
+async function tryKey(raw){
+  const key=await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);
+  const buf=b64(await (await fetch("home.dat",{cache:"no-cache"})).text());
+  const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},key,buf.slice(12));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+async function keyFromPass(pass){
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveBits"]);
+  return new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:b64(META.salt),iterations:META.iter},base,256));
+}
+async function unlock(){
+  META=await (await fetch("../tracker/enc/meta.json",{cache:"no-cache"})).json();
+  try{const s=localStorage.getItem(KEY_LS);if(s){D=await tryKey(b64(s));return}}catch{}
+  await new Promise(done=>{
+    $("#root").innerHTML=`<form class="gate" id="gate"><h1>Вход</h1>
+      <input id="pw" type="password" autocomplete="current-password" placeholder="Пароль от трекера" autofocus>
+      <button>Открыть</button><p class="msg" id="gmsg"></p></form>`;
+    $("#gate").addEventListener("submit",async e=>{
+      e.preventDefault(); $("#gmsg").textContent="Проверяю…";
+      try{const raw=await keyFromPass($("#pw").value.trim()); D=await tryKey(raw);
+        try{localStorage.setItem(KEY_LS,btoa(String.fromCharCode(...raw)))}catch{}
+        done();
+      }catch{$("#gmsg").textContent="Не тот пароль";$("#pw").select()}
+    });
+  });
+}
+
+function shell(){
+  $("#root").innerHTML=`<div class="app" id="app">
+    <nav class="side" aria-label="Страницы">
+      <div class="ws"><span class="ava">${esc(D.title[0])}</span>${esc(D.title)}</div>
+      ${D.pages.map(p=>`<a class="nav" href="#${p.id}" data-id="${p.id}">${ic(p.icon)}${esc(p.title)}</a>`).join("")}
+      <p class="group">Ссылки</p>
+      ${D.links.map(l=>`<a class="nav" href="${esc(l.url)}" target="_blank" rel="noopener">${ic(l.icon)}${esc(l.title)}${ic("ext","i ext")}</a>`).join("")}
+      <div class="spacer"></div>
+      <button class="nav" id="logout" type="button">${ic("out")}Выйти на этом устройстве</button>
+    </nav>
+    <div class="main"><div class="mtop"><button type="button" id="burger" aria-label="Меню">${ic("menu")}</button><span id="mtitle"></span></div><div id="view"></div></div>
+  </div>`;
+  $("#burger").onclick=()=>$("#app").classList.toggle("open");
+  $("#app").addEventListener("click",e=>{if(e.target.closest(".nav")||e.target===$("#app"))$("#app").classList.remove("open")});
+  $("#logout").onclick=()=>{try{localStorage.removeItem(KEY_LS)}catch{};location.reload()};
+  addEventListener("hashchange",route);
+  route();
+}
+
+function header(p,lead){
+  return `<header class="ph"><span class="big">${ic(p.icon)}</span><h1>${esc(p.title)}</h1>${lead?`<p class="lead">${esc(nb(lead))}</p>`:""}</header>`;
+}
+function route(){
+  const id=location.hash.slice(1)||"home";
+  const p=D.pages.find(x=>x.id===id)||D.pages[0];
+  document.querySelectorAll(".side .nav[data-id]").forEach(a=>a.dataset.id===p.id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  $("#mtitle").textContent=p.title; document.title=p.id==="home"?D.title:p.title+" · "+D.title;
+  const v=$("#view");
+  if(p.kind==="home"){
+    v.innerHTML=`<div class="page">${header(p,"Всё рабочее в одном месте")}
+      <div class="tiles">${D.pages.filter(x=>x.kind!=="home").map(x=>`<a class="tile" href="#${x.id}"><span class="ic">${ic(x.icon)}</span><b>${esc(x.title)}</b><span>${esc(nb(x.desc))}</span></a>`).join("")}</div>
+      <h2>Ссылки</h2>
+      <div class="tiles">${D.links.map(l=>`<a class="tile" href="${esc(l.url)}" target="_blank" rel="noopener"><span class="ic">${ic(l.icon)}</span><b>${esc(l.title)}</b><span>${esc(l.url.replace(/^https:\/\//,""))}</span></a>`).join("")}</div>
+    </div>`;
+  }else if(p.kind==="frame"){
+    v.innerHTML=`<div class="framewrap"><div class="framebar">${ic(p.icon)}${esc(p.title)}<a href="${esc(p.src)}" target="_blank" rel="noopener">Открыть отдельно ${ic("ext","i ext")}</a></div><iframe src="${esc(p.src)}" title="${esc(p.title)}"></iframe></div>`;
+  }else if(p.kind==="catalog"){
+    catalog(v,p);
+  }
+  v.parentElement.scrollTop=0; scrollTo(0,0);
+}
+
+const st={q:"",cat:"all",noreact:false};
+function catalog(v,p){
+  const C=D.catalog;
+  v.innerHTML=`<div class="page">${header(p,"Только полностью бесплатное, всё с платной версией отсеяно. Проверено "+C.checked.split("-").reverse().join("."))}
+    <input class="search" id="q" type="search" placeholder="Поиск: кнопки, графики, движение, Tailwind" value="${esc(st.q)}">
+    <div class="chips" id="cats"></div><p class="count" id="count"></p><div id="list"></div>
+    <details class="rej"><summary>Не взяли</summary><ol>${C.rejected.map(([n,u,w])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>: ${esc(w)}</li>`).join("")}</ol></details></div>`;
+  $("#q").oninput=e=>{st.q=e.target.value;draw()};
+  function chip(label,on,fn){const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=label;b.setAttribute("aria-pressed",on);b.onclick=fn;return b}
+  function draw(){
+    const c=$("#cats"); c.innerHTML="";
+    [["all","Всё"],...C.categories].forEach(([key,t])=>c.append(chip(t,st.cat===key,()=>{st.cat=key;draw()})));
+    c.append(chip("Без React",st.noreact,()=>{st.noreact=!st.noreact;draw()}));
+    const q=st.q.trim().toLowerCase();
+    const items=C.items.filter(i=>(st.cat==="all"||i.cat===st.cat)&&(!st.noreact||!/react/i.test(i.stack))
+      &&(!q||[i.name,i.desc,i.note,i.stack,i.license].join(" ").toLowerCase().includes(q)));
+    $("#count").textContent=`Показано ${items.length} из ${C.items.length}`;
+    let html="";
+    for(const [key,t] of C.categories){
+      const g=items.filter(i=>i.cat===key).sort((a,b)=>(b.stars||0)-(a.stars||0));
+      if(g.length) html+=`<h2>${esc(t)}</h2><div class="grid">${g.map(i=>`<article class="card">
+        <a class="name" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a>
+        <p class="desc">${esc(nb(i.desc))}</p>${i.note?`<p class="note">${esc(nb(i.note))}</p>`:""}
+        <div class="meta"><span>${esc(nb(i.stack))}</span>${i.license?`<span>${esc(i.license)}</span>`:""}
+          ${i.repo?`<a href="${esc(i.repo)}" target="_blank" rel="noopener">GitHub${i.stars?" ★"+k(i.stars):""}</a>`:""}
+          ${i.src.map((u,n)=>`<a href="${esc(u)}" target="_blank" rel="noopener">пост в X${i.src.length>1?" "+(n+1):""}</a>`).join("")}</div>
+      </article>`).join("")}</div>`;
+    }
+    $("#list").innerHTML=html||`<p class="lead">Ничего не нашлось</p>`;
+  }
+  draw();
+}
+
+unlock().then(shell);
+</script>
+</body>
+</html>
