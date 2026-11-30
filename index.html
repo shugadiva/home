@@ -122,6 +122,7 @@ const ICONS={
   globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/>',
   code:'<path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13"/>',
   ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  pen:'<path d="M14.5 5.5l4 4M4 20l1-5L15.5 4.5a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L9 19z"/>',
   menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
   out:'<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 8l-4 4 4 4M6 12h10"/>'
 };
@@ -191,6 +192,11 @@ function route(){
     v.innerHTML=`<div class="framewrap"><div class="framebar">${ic(p.icon)}${esc(p.title)}<a href="${esc(p.src)}" target="_blank" rel="noopener">Открыть отдельно ${ic("ext","i ext")}</a></div><iframe src="${esc(p.src)}" title="${esc(p.title)}"></iframe></div>`;
   }else if(p.kind==="catalog"){
     catalog(v,p);
+  }else if(p.kind==="library"){
+    v.innerHTML=`<div class="page">${header(p,p.lead)}${(D.library||[]).map(s=>`<h2>${esc(s.title)}</h2><div class="grid">${s.items.map(i=>`<article class="card">
+      <a class="name" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a>
+      <p class="desc">${esc(nb(i.desc))}</p>${i.meta?`<div class="meta"><span>${esc(i.meta)}</span></div>`:""}
+    </article>`).join("")}</div>`).join("")}</div>`;
   }
   scrollTo(0,0);
 }
