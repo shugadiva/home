@@ -226,7 +226,7 @@ function frameSync(f,p){
   const out=f.parentElement.querySelector(".framebar a");
   const sync=()=>{try{
     const h=f.contentWindow.location.hash.slice(1);
-    history.replaceState(null,"","#"+p.id+(h?"/"+h:""));
+    const want="#"+p.id+(h?"/"+h:""); if(location.hash!==want) history.replaceState(null,"",want);
     out.href=p.src+(h?"#"+h:"");
   }catch{}};
   f.addEventListener("load",()=>{try{f.contentWindow.addEventListener("hashchange",sync)}catch{};sync()});
