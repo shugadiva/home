@@ -221,9 +221,23 @@ function shell(){
 function header(p,lead){
   return `<header class="ph"><span class="big">${ic(p.icon)}</span><h1>${esc(p.title)}</h1>${lead?`<p class="lead">${esc(nb(lead))}</p>`:""}</header>`;
 }
+/* адрес страницы внутри фрейма (#greendent/main) зеркалится в адрес хаба (#tracker/greendent/main), чтобы обновление открывало то же место */
+function frameSync(f,p){
+  const out=f.parentElement.querySelector(".framebar a");
+  const sync=()=>{try{
+    const h=f.contentWindow.location.hash.slice(1);
+    history.replaceState(null,"","#"+p.id+(h?"/"+h:""));
+    out.href=p.src+(h?"#"+h:"");
+  }catch{}};
+  f.addEventListener("load",()=>{try{f.contentWindow.addEventListener("hashchange",sync)}catch{};sync()});
+}
 function route(){
-  const id=location.hash.slice(1)||"home";
+  const h=location.hash.slice(1), cut=h.indexOf("/");
+  const id=(cut<0?h:h.slice(0,cut))||"home", sub=cut<0?"":h.slice(cut+1);
   const p=D.pages.find(x=>x.id===id)||D.pages[0];
+  /* та же вкладка-фрейм уже показывает нужный адрес: не перезагружать */
+  const cur=$("#view iframe");
+  if(p.kind==="frame"&&cur&&cur.dataset.page===p.id){try{if(cur.contentWindow.location.hash.slice(1)===sub)return}catch{}}
   document.querySelectorAll(".tabs .nav[data-id]").forEach(a=>a.dataset.id===p.id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   document.title=p.id==="home"?D.title:p.title+" · "+D.title;
   const v=$("#view");
@@ -234,7 +248,9 @@ function route(){
       <div class="tiles">${D.links.map(l=>`<a class="tile" href="${esc(l.url)}" target="_blank" rel="noopener"><span class="ic">${ic(l.icon)}</span><b>${esc(l.title)}</b><span>${esc(l.url.replace(/^https:\/\//,""))}</span></a>`).join("")}</div>
     </div>`;
   }else if(p.kind==="frame"){
-    v.innerHTML=`<div class="framewrap"><div class="framebar">${ic(p.icon)}${esc(p.title)}<a href="${esc(p.src)}" target="_blank" rel="noopener">Открыть отдельно ${ic("ext","i ext")}</a></div><iframe src="${esc(p.src)}" title="${esc(p.title)}"></iframe></div>`;
+    const src=p.src+(sub?"#"+sub:"");
+    v.innerHTML=`<div class="framewrap"><div class="framebar">${ic(p.icon)}${esc(p.title)}<a href="${esc(src)}" target="_blank" rel="noopener">Открыть отдельно ${ic("ext","i ext")}</a></div><iframe src="${esc(src)}" title="${esc(p.title)}" data-page="${esc(p.id)}"></iframe></div>`;
+    frameSync(v.querySelector("iframe"),p);
   }else if(p.kind==="syncs"){
     syncs(v,p); return;
   }else if(p.kind==="catalog"){
