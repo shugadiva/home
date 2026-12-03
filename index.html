@@ -340,10 +340,10 @@ function syncs(v,p){
   let left="";
   if(n){const mins=Math.round((n.a-now)/60e3);
     left=mins<=0?"Идёт сейчас":mins<60?`Через ${mins} мин`:mins<1440?`Через ${Math.floor(mins/60)} ч ${mins%60} мин`:`Через ${Math.round(mins/1440)} дн.`;}
-  v.innerHTML=`<div class="page">${header(p,"Созвоны по дням. Записывает Клод: скажи ему „запиши синк с … в …“")}
+  v.innerHTML=`<div class="page">${header(p)}
     <div class="sy"><aside class="cal" id="cal"></aside><div>
       ${n?`<div class="next"><span class="lbl">Ближайший · ${left}</span><b>${esc(nb(n.title))}</b><span class="who">${dayTitle(n.day).replace(/<\/?em>/g,"")}, ${hm(n.a)}${n.with?" · "+esc(n.with):""}</span>${n.url?`<div class="acts"><a class="btn pri" href="${esc(n.url)}" target="_blank" rel="noopener">${ic("video")}Подключиться</a></div>`:""}</div>`:""}
-      ${fut.length?group(fut):`<div class="empty">Синков пока нет. Скажи Клоду: „запиши синк с … в …“</div>`}
+      ${fut.length?group(fut):`<div class="empty">Синков пока нет</div>`}
       ${past.length?`<details class="rej"><summary>Прошедшие · ${past.length}</summary><div style="margin-top:16px">${group(past,true)}</div></details>`:""}
     </div></div></div>`;
   function drawCal(){
