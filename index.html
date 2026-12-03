@@ -230,6 +230,8 @@ function frameSync(f,p){
     out.href=p.src+(h?"#"+h:"");
   }catch{}};
   f.addEventListener("load",()=>{try{f.contentWindow.addEventListener("hashchange",sync)}catch{};sync()});
+  /* подстраховка на случай, если событие из фрейма не дошло: сверять адрес раз в полсекунды, пока фрейм на странице */
+  const t=setInterval(()=>{if(!f.isConnected)return clearInterval(t);sync()},500);
 }
 function route(){
   const h=location.hash.slice(1), cut=h.indexOf("/");
