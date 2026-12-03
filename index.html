@@ -237,6 +237,7 @@ function route(){
   const h=location.hash.slice(1), cut=h.indexOf("/");
   const id=(cut<0?h:h.slice(0,cut))||"home", sub=cut<0?"":h.slice(cut+1);
   const p=D.pages.find(x=>x.id===id)||D.pages[0];
+  /* фрейм грузится с ?v=время, чтобы браузер не показывал устаревший трекер из кэша */
   /* та же вкладка-фрейм уже показывает нужный адрес: не перезагружать */
   const cur=$("#view iframe");
   if(p.kind==="frame"&&cur&&cur.dataset.page===p.id){try{if(cur.contentWindow.location.hash.slice(1)===sub)return}catch{}}
@@ -251,7 +252,7 @@ function route(){
     </div>`;
   }else if(p.kind==="frame"){
     const src=p.src+(sub?"#"+sub:"");
-    v.innerHTML=`<div class="framewrap"><div class="framebar">${ic(p.icon)}${esc(p.title)}<a href="${esc(src)}" target="_blank" rel="noopener">Открыть отдельно ${ic("ext","i ext")}</a></div><iframe src="${esc(src)}" title="${esc(p.title)}" data-page="${esc(p.id)}"></iframe></div>`;
+    v.innerHTML=`<div class="framewrap"><div class="framebar">${ic(p.icon)}${esc(p.title)}<a href="${esc(src)}" target="_blank" rel="noopener">Открыть отдельно ${ic("ext","i ext")}</a></div><iframe src="${esc(p.src+(p.src.includes("?")?"&":"?")+"v="+Date.now()+(sub?"#"+sub:""))}" title="${esc(p.title)}" data-page="${esc(p.id)}"></iframe></div>`;
     frameSync(v.querySelector("iframe"),p);
   }else if(p.kind==="syncs"){
     syncs(v,p); return;
