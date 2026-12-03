@@ -308,7 +308,14 @@ const at=(date,time,tz)=>new Date(`${date}T${time||"00:00"}:00${tz||""}`);
 const calSt={y:null,m:null};
 function syncs(v,p){
   const now=new Date(), today=ymd(now), tm=new Date(now); tm.setDate(tm.getDate()+1);
-  const all=(D.syncs||[]).filter(s=>s.date&&s.title).map(s=>{
+  /* weekly:true — повтор каждую неделю с date до until (или на 8 недель вперёд) */
+  const src=(D.syncs||[]).flatMap(s=>{
+    if(!s.weekly||!s.date)return [s];
+    const out=[],d=at(s.date),lim=s.until?at(s.until):new Date(+now+56*864e5);
+    for(;d<=lim;d.setDate(d.getDate()+7))out.push({...s,date:ymd(d)});
+    return out;
+  });
+  const all=src.filter(s=>s.date&&s.title).map(s=>{
     const a=at(s.date,s.start,s.tz), b=s.end?at(s.date,s.end,s.tz):new Date(+a+30*60e3);
     return {...s,a,b,day:ymd(a)};
   }).filter(s=>!isNaN(s.a)).sort((x,y)=>x.a-y.a);
