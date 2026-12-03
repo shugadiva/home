@@ -123,7 +123,7 @@ iframe{flex:1;width:100%;border:0;background:var(--bg)}
 .sc .body{display:flex;flex-direction:column;gap:6px;min-width:0}
 .sc .ttl{font:700 20px/28px Manrope;letter-spacing:-.018em;overflow-wrap:anywhere}
 .who{color:var(--aux);font:500 16px/24px Manrope}
-.sc .prep{color:var(--text);font:500 16px/24px Manrope;white-space:pre-line}
+.sc .prep,.next .prep{color:var(--text);font:500 16px/24px Manrope;white-space:pre-line}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:var(--r-pill);font:600 14px/20px Manrope;text-decoration:none;background:var(--overlay);border:1px solid var(--b-subtle);color:var(--aux)}
 .btn:hover{border-color:var(--b-default);color:var(--text)}
@@ -342,8 +342,8 @@ function syncs(v,p){
     left=mins<=0?"Идёт сейчас":mins<60?`Через ${mins} мин`:mins<1440?`Через ${Math.floor(mins/60)} ч ${mins%60} мин`:`Через ${Math.round(mins/1440)} дн.`;}
   v.innerHTML=`<div class="page">${header(p)}
     <div class="sy"><aside class="cal" id="cal"></aside><div>
-      ${n?`<div class="next"><span class="lbl">Ближайший · ${left}</span><b>${esc(nb(n.title))}</b><span class="who">${dayTitle(n.day).replace(/<\/?em>/g,"")}, ${hm(n.a)}${n.with?" · "+esc(n.with):""}</span>${n.url?`<div class="acts"><a class="btn pri" href="${esc(n.url)}" target="_blank" rel="noopener">${ic("video")}Подключиться</a></div>`:""}</div>`:""}
-      ${fut.length?group(fut):`<div class="empty">Синков пока нет</div>`}
+      ${n?`<div class="next"><span class="lbl">Ближайший · ${left}</span><b>${esc(nb(n.title))}</b><span class="who">${dayTitle(n.day).replace(/<\/?em>/g,"")}, ${hm(n.a)}${n.with?" · "+esc(n.with):""}</span>${n.prep?`<div class="prep">${esc(nb(n.prep))}</div>`:""}${n.url||n.files?`<div class="acts">${n.url?`<a class="btn pri" href="${esc(n.url)}" target="_blank" rel="noopener">${ic("video")}Подключиться</a>`:""}${n.files?`<a class="btn" href="${esc(n.files)}" target="_blank" rel="noopener">${ic("ext")}Материалы</a>`:""}</div>`:""}</div>`:""}
+      ${fut.length?group(fut.slice(1)):`<div class="empty">Синков пока нет</div>`}
       ${past.length?`<details class="rej"><summary>Прошедшие · ${past.length}</summary><div style="margin-top:16px">${group(past,true)}</div></details>`:""}
     </div></div></div>`;
   function drawCal(){
