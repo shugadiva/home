@@ -132,6 +132,27 @@ iframe{flex:1;width:100%;border:0;background:var(--bg)}
 .sc.past{opacity:.6}
 .empty{background:var(--card);border:1px dashed var(--b-default);border-radius:24px;padding:32px;color:var(--aux)}
 
+/* неделя на главной: строка Дианы из таблицы Кати */
+.wk-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:0 0 16px}
+.wk-h h2{margin:0}
+.wk-h a{color:var(--text-2);font:600 14px/20px Manrope;text-decoration:none}
+.wk-h a:hover{color:var(--text)}
+.wk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:48px}
+.wd-c{background:var(--card);border:1px solid var(--b-subtle);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.wd-c.now{border-color:var(--focus);background:linear-gradient(160deg,rgb(20 77 199 / .3),rgb(5 9 16 / .5))}
+.wd-c .dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:700 16px/24px Manrope}
+.wd-c .dh small{color:var(--text-2);font:600 14px/20px Manrope}
+.wd-c.now .dh small{color:var(--accent)}
+.bar{display:flex;gap:2px;height:6px}
+.bar i{flex:1;border-radius:3px;background:var(--b-subtle)}
+.wb{display:flex;align-items:center;gap:8px;font:600 14px/20px Manrope}
+.wb .dot{width:8px;height:8px;border-radius:50%;flex:none}
+.wb span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.wb em{margin-left:auto;font-style:normal;color:var(--text-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.wb.free{color:var(--text-2)}
+.wk-old{color:var(--text-2);font:600 14px/20px Manrope;margin:-4px 0 16px}
+@media (max-width:860px){.wk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 @media (max-width:860px){
   .sy{grid-template-columns:1fr;gap:24px}
   .cal{position:static}
@@ -246,6 +267,7 @@ function route(){
   const v=$("#view");
   if(p.kind==="home"){
     v.innerHTML=`<div class="page">${header(p,"Всё рабочее в одном месте")}
+      ${weekBlock()}
       <div class="tiles">${D.pages.filter(x=>x.kind!=="home").map(x=>`<a class="tile" href="#${x.id}"><span class="ic">${ic(x.icon)}</span><b>${esc(x.title)}</b><span>${esc(nb(x.desc))}</span></a>`).join("")}</div>
       <h2>Ссылки</h2>
       <div class="tiles">${D.links.map(l=>`<a class="tile" href="${esc(l.url)}" target="_blank" rel="noopener"><span class="ic">${ic(l.icon)}</span><b>${esc(l.title)}</b><span>${esc(l.url.replace(/^https:\/\//,""))}</span></a>`).join("")}</div>
@@ -365,6 +387,24 @@ function syncs(v,p){
     });
   }
   drawCal(); scrollTo(0,0);
+}
+
+/* Неделя: D.week из tools/week.py {sheet,monday,url,days:[{wd,date,blocks:[{p,h}]}]}; p=null — свободно */
+const WCOL=["#5A94F5","#B8D7FF","#8FD3B6","#E8B86A","#C79BF2","#F28B9B"];
+function weekBlock(){
+  const W=D.week; if(!W||!W.days)return "";
+  const today=ymd(new Date()), col={};
+  W.days.forEach(d=>d.blocks.forEach(b=>{if(b.p&&!(b.p in col))col[b.p]=WCOL[Object.keys(col).length%WCOL.length]}));
+  const last=W.days[W.days.length-1].date, old=last<today;
+  const dm=k=>{const [,m,d]=k.split("-");return `${+d}.${m}`};
+  return `<div class="wk-h"><h2>Неделя</h2><a href="${esc(W.url)}" target="_blank" rel="noopener">${esc(W.sheet)} ↗</a></div>
+    ${old?`<p class="wk-old">Это прошлая неделя: новой вкладки в таблице пока нет</p>`:""}
+    <div class="wk">${W.days.map(d=>{const now=d.date===today;
+      return `<section class="wd-c${now?" now":""}"${now?' aria-current="date"':""}>
+        <div class="dh">${esc(d.wd)}<small>${now?"сегодня · ":""}${dm(d.date)}</small></div>
+        <div class="bar">${d.blocks.flatMap(b=>Array(b.h).fill(b.p?`<i style="background:${col[b.p]}"></i>`:"<i></i>")).join("")}</div>
+        ${d.blocks.map(b=>`<div class="wb${b.p?"":" free"}"><span class="dot" style="background:${b.p?col[b.p]:"var(--b-default)"}"></span><span>${b.p?esc(b.p):"свободно"}</span><em>${b.h} ч</em></div>`).join("")}
+      </section>`}).join("")}</div>`;
 }
 
 unlock().then(shell);
